@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dmass4you - Photocopies & Design Professionnel</title>
+    <title>Dmass4you by Sohaib - Photocopies & Design Professionnel</title>
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Load FontAwesome for icons -->
@@ -22,7 +22,7 @@
             scroll-behavior: smooth; /* Smooth scrolling for navigation links */
         }
         .header-bg {
-            background-image: url('images/baner.png'); /* Use the uploaded banner image */
+            background-image: url('baner.jpg'); /* Use the uploaded banner image */
             background-size: cover;
             background-position: center;
             min-height: 30vh;
@@ -100,19 +100,19 @@
         
         // Espace pour votre logo : Remplacez 'logo.jpg' par le nom de votre fichier image (ex: 'mon_nouveau_logo.png') ou une URL externe.
         // NOTE: Le logo a été remplacé par la lettre 'D' stylisée dans le HTML.
-        const logoUrl = 'images/logo.png'; 
+        const logoUrl = 'logo.jpg'; 
         
-        const bannerUrl = 'images/baner.png';
+        const bannerUrl = 'baner.jpg';
 
         // --- Content Definitions (French and Darija (ma)) ---
         const content = {
             fr: {
                 lang: 'fr',
                 dir: 'ltr',
-                title: 'Dmass4you - Solutions de Conception & Photocopie Professionnelle',
+                title: 'Dmass4you by Sohaib - Solutions de Conception & Photocopie Professionnelle',
                 tagline: 'Nous sommes des amis qui étudient ensemble et avons décidé de réaliser ce petit projet. Nous espérons qu\'il vous plaira et vous donnera entière satisfaction.',
                 contact_button: 'Contactez-nous via WhatsApp',
-                whatsapp_hello: 'Bonjour Dmass4you, je souhaite commander...',
+                whatsapp_hello: 'Bonjour Dmass4you by Sohaib, je souhaite commander...',
                 whatsapp_quote: 'J\'aimerais demander un devis pour un service de design.',
                 
                 // --- Navigation Links ---
@@ -196,17 +196,17 @@
                 delivery_title: 'Service de Livraison', 
                 delivery_text: 'Nous assurons la livraison rapide et sécurisée de vos commandes directement à votre bureau ou domicile.',
                 delivery_icon: 'fa-motorcycle',
-                footer_text: '© 2024 Dmass4you. Tous droits réservés.',
+                footer_text: '© 2024 Dmass4you by Sohaib. Tous droits réservés.',
                 // Text for the button to switch to the NEXT language
                 switch_to: 'الدارجة' 
             },
             ma: {
                 lang: 'ma', // Moroccan Darija
                 dir: 'rtl',
-                title: 'Dmass4you - Ḥulūl n-naskh w t-taṣmīm l-iḥtirāfī', // Dmass4you - حلول النّسخ والتّصميم لْاحترافي
+                title: 'Dmass4you by Sohaib - Ḥulūl n-naskh w t-taṣmīm l-iḥtirāfī', // Dmass4you - حلول النّسخ والتّصميم لْاحترافي
                 tagline: 'حنا صحاب، كنقراو معا بْعض و قررنا نديرو هاد المشروع الصغير. كنتمنّاو يعجبكم و تكونو مْرتاحين بيه.',
                 contact_button: 'تواصل مْعانا ف واتساب',
-                whatsapp_hello: 'سلام Dmass4you، بغيت ندوز كوموند...',
+                whatsapp_hello: 'سلام Dmass4you by Sohaib، بغيت ندوز كوموند...',
                 whatsapp_quote: 'بغيت نسول على ثمن شي خدمة ديال التصميم.',
 
                 // --- Navigation Links ---
@@ -290,7 +290,7 @@
                 delivery_title: 'خدمة التّوصيل', 
                 delivery_text: 'كنضمنو التّوصيل دْيال لْكوموند دْيالك بسرعة و أمان نيشان لْبيرو دْيالك و لا لْدار.',
                 delivery_icon: 'fa-motorcycle',
-                footer_text: '© 2024 Dmass4you. كاع لْحقوق محفوظة.',
+                footer_text: '© 2024 Dmass4you by Sohaib. كاع لْحقوق محفوظة.',
                 // Text for the button to switch to the NEXT language
                 switch_to: 'Français' 
             }
@@ -331,15 +331,19 @@
                     <div class="absolute inset-0 bg-gray-900 bg-opacity-70 backdrop-blur-sm"></div>
                     <div class="container mx-auto px-4 py-6 relative z-10 flex flex-col items-center">
                         
-                        <!-- Logo & Title Row (FORCED ALIGN RIGHT) -->
+                        <!-- Logo & Title Row (Logo now forced to physical left) -->
+                        <!-- md:flex-row is default. In RTL, we use ordering (md:order-last) on the logo to push it to the physical left side. -->
                         <div class="flex flex-col md:flex-row items-center w-full mb-4">
                             <!-- Logo (Replaced by stylized 'D' - now with gradient/glow) -->
-                            <div class="p-2 bg-white rounded-full mb-4 md:mb-0 ${langData.dir === 'rtl' ? 'ml-auto md:mr-4' : 'mr-auto md:ml-4'} flex items-center justify-center border-3 border-blue-500 shadow-xl w-14 h-14">
+                            <div class="p-2 bg-white rounded-full mb-4 md:mb-0 
+                                 ${langData.dir === 'rtl' ? 'md:order-last md:ml-4' : 'md:order-first md:mr-4'} 
+                                 flex items-center justify-center border-3 border-blue-500 shadow-xl w-14 h-14">
                                 <span class="font-black text-4xl leading-none logo-text">D</span>
                             </div>
 
                             <!-- Title and Tagline -->
-                            <div class="text-center md:text-left ${langData.dir === 'rtl' ? 'md:text-right' : 'md:text-left'} p-2 flex-grow">
+                            <div class="text-center p-2 flex-grow 
+                                 ${langData.dir === 'rtl' ? 'md:order-first md:text-right' : 'md:text-left'}">
                                 <h1 class="text-3xl md:text-4xl font-extrabold mb-1 text-white">${langData.title.split(' - ')[0]}</h1>
                                 <p class="text-lg md:text-xl font-light text-gray-300">${langData.tagline}</p>
                             </div>
