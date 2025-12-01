@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dmass4you - Photocopies & Design Professionnel</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        :root {
+            --primary-color: #007bff; /* Blue */
+            --secondary-color: #00c6ff; /* Light Blue */
+            --dark-bg: #1f2937; /* Dark Gray for professional look */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            scroll-behavior: smooth; /* Smooth scrolling for navigation links */
+        }
+        .header-bg {
+            background-image: url('images/baner.png'); /* Use the uploaded banner image */
+            background-size: cover;
+            background-position: center;
+            min-height: 30vh;
+            position: relative;
+        }
+        .whatsapp-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        .whatsapp-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border-color: var(--secondary-color);
+        }
+        /* Custom RTL styling for Darija */
+        .rtl-layout {
+            direction: rtl;
+            text-align: right;
+        }
+        .rtl-layout .flex-row-reverse {
+            flex-direction: row-reverse;
+        }
+        .rtl-layout .ml-auto {
+            margin-right: auto;
+            margin-left: unset;
+        }
+
+        /* LOGO Custom Styling for attractive appearance */
+        .logo-text {
+            /* Create a gradient text effect */
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            /* Add a subtle glow/shadow effect */
+            text-shadow: 0 0 5px rgba(0, 123, 255, 0.8);
+        }
+        .pricing-card {
+            transition: all 0.3s ease;
+        }
+        .pricing-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        /* Style for the new presentation details section, using the same style as design details */
+        .presentation-details {
+             /* Use the same styling as renderDetails block */
+             list-style: none; /* Removed default list style if any */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Language Toggle Button (Always visible) -->
+    <div class="fixed top-4 right-4 z-50">
+        <button id="lang-toggle" class="bg-white text-gray-800 font-semibold py-2 px-4 rounded-full shadow-lg border-2 border-gray-200 hover:bg-gray-100 transition duration-300">
+            <span id="lang-text">الدارجة</span> <!-- Initial text: Next language is Darija -->
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div id="app-container">
+        <!-- Content will be rendered here by JavaScript -->
+    </div>
+
+    <!-- JavaScript for Logic and Multi-language Rendering -->
+    <script>
+        const WHATSAPP_NUMBER = "+212777467304";
+        
+        // Espace pour votre logo : Remplacez 'logo.jpg' par le nom de votre fichier image (ex: 'mon_nouveau_logo.png') ou une URL externe.
+        // NOTE: Le logo a été remplacé par la lettre 'D' stylisée dans le HTML.
+        const logoUrl = 'images/logo.png'; 
+        
+        const bannerUrl = 'images/baner.png';
+
+        // --- Content Definitions (French and Darija (ma)) ---
+        const content = {
+            fr: {
+                lang: 'fr',
+                dir: 'ltr',
+                title: 'Dmass4you - Solutions de Conception & Photocopie Professionnelle',
+                tagline: 'Nous sommes des amis qui étudient ensemble et avons décidé de réaliser ce petit projet. Nous espérons qu\'il vous plaira et vous donnera entière satisfaction.',
+                contact_button: 'Contactez-nous via WhatsApp',
+                whatsapp_hello: 'Bonjour Dmass4you, je souhaite commander...',
+                whatsapp_quote: 'J\'aimerais demander un devis pour un service de design.',
+                
+                // --- Navigation Links ---
+                nav_services: 'Nos Services',
+                nav_contact: 'Contactez-nous',
+                nav_work: 'Notre Travaux',
+                nav_pricing: 'Tarifs & Devis',
+
+                services_title: 'Nos Services Professionnels',
+                service1: {
+                    icon: 'fa-copy',
+                    title: 'Photocopies & Impression',
+                    description: 'Services de photocopie, impression noir et blanc ou couleur, et numérisation rapides et de haute qualité.'
+                },
+                service2: {
+                    icon: 'fa-palette',
+                    title: 'Design Graphique',
+                    description: 'Conception de logos, flyers, cartes de visite, affiches et tout support marketing'
+                },
+                service3: {
+                    icon: 'fa-chart-bar',
+                    title: 'Présentations Professionnelles',
+                    description: 'Création de présentations (PowerPoint, Keynote) percutantes et visuellement engageantes pour tous vos besoins.'
+                },
+                service4: {
+                    icon: 'fa-file-alt',
+                    title: 'Documents Administratifs',
+                    // Le texte français a déjà été corrigé à la demande précédente
+                    description: 'les M.G et les avertisements et autres documents administratifs.'
+                },
+                
+                // --- Pricing Content --- 
+                pricing_title: 'Nos Tarifs Détaillés',
+                pricing_intro: 'Découvrez ci-dessous les tarifs à l\'unité pour nos services ainsi que nos forfaits avantageux. Tous les prix sont en MAD.',
+                pricing_button_custom: 'Demander un devis sur mesure',
+                pricing_button_choose: 'Choisir ce plan',
+                
+                // 1. Printing Section
+                printing_title: '1. Photocopies & Impression (À l\'unité)',
+                printing_details: [
+                    { name: "Copie Noir & Blanc (1-99 copies)", price: "1.00 MAD", detail: "Feuille A4, recto" },
+                    { name: "Copie Noir & Blanc (100+ copies)", price: "0.60 MAD", detail: "Feuille A4, recto (volume)" },
+                    { name: "Copie Couleur (A4)", price: "1.50 MAD", detail: "Haute qualité, recto" }
+                ],
+
+                // 2. Design Section
+                design_title: '2. Design Graphique',
+                design_details: [
+                    { name: "Design de Logo Simple", price: "30 MAD", detail: "Inclus 1 concept, 1 révision, fichiers source." },
+                    { name: "Design de Flyer A5 (Recto)", price: "50 MAD", detail: "Inclus 1 révision." },
+                    { name: "Design de Carte de Visite", price: "40 MAD", detail: "Recto-verso, inclus 1 révision." }
+                ],
+
+                // 3. Presentation Section (PRICES UPDATED)
+                presentation_title: '3. Présentations Professionnelles',
+                presentation_details: [
+                    { name: "Création 5 Slides (Base)", price: "20 MAD", detail: "Conception du modèle, intégration du contenu fourni." },
+                    { name: "Création 10 Slides (Standard)", price: "30 MAD", detail: "Design avancé, recherche d'images/icônes, 1 révision." },
+                    { name: "Refonte 30+ Slides (Expert)", price: "45 MAD", detail: "Optimisation complète d'une présentation existante, animation." }
+                ],
+
+                // 4. Delivery Section
+                livraison_title: '4. Tarifs de Livraison', 
+                livraison_details: [
+                    { name: "Livraison rapide", price: "4 MAD", detail: "Entre 1/2h (30 minutes)" }, 
+                    { name: "Livraison normale", price: "3 MAD", detail: "Maximum 24h" }
+                ],
+                
+                // The old packages section content is removed.
+                package_title: 'Anciens Forfaits', 
+                price_tier1: null,
+                price_tier2: null,
+                price_tier3: null,
+
+
+                // --- New Portfolio Content ---
+                work_title: 'Notre Travaux & Portfolio',
+                work_text: 'Découvrez quelques exemples de nos réalisations en design graphique, photocopies complexes et présentations professionnelles.',
+
+                // Delivery Section Title
+                delivery_title: 'Service de Livraison', 
+                delivery_text: 'Nous assurons la livraison rapide et sécurisée de vos commandes directement à votre bureau ou domicile.',
+                delivery_icon: 'fa-motorcycle',
+                footer_text: '© 2024 Dmass4you. Tous droits réservés.',
+                // Text for the button to switch to the NEXT language
+                switch_to: 'الدارجة' 
+            },
+            ma: {
+                lang: 'ma', // Moroccan Darija
+                dir: 'rtl',
+                title: 'Dmass4you - Ḥulūl n-naskh w t-taṣmīm l-iḥtirāfī', // Dmass4you - حلول النّسخ والتّصميم لْاحترافي
+                tagline: 'حنا صحاب، كنقراو معا بْعض و قررنا نديرو هاد المشروع الصغير. كنتمنّاو يعجبكم و تكونو مْرتاحين بيه.',
+                contact_button: 'تواصل مْعانا ف واتساب',
+                whatsapp_hello: 'سلام Dmass4you، بغيت ندوز كوموند...',
+                whatsapp_quote: 'بغيت نسول على ثمن شي خدمة ديال التصميم.',
+
+                // --- Navigation Links ---
+                nav_services: 'الخدمات دْيالنا',
+                nav_contact: 'تواصل مْعانا',
+                nav_work: 'الخدمة دْيالنا',
+                nav_pricing: 'الأثمنة و التّسعيرة',
+
+                services_title: 'الخدمات لْاحترافية دْيالنا',
+                service1: {
+                    icon: 'fa-copy',
+                    title: 'النسخ و الطّباعة',
+                    description: 'خدمات النّسخ والطّباعة كحل أو لْألوان، و المسح الضّوئي (Scanners) بسرعة و جودة عالية.'
+                },
+                service2: {
+                    icon: 'fa-palette',
+                    title: 'التصميم الجرافيكي',
+                    description: 'تصميم الشعارات، و لفلاير، و لي كارط ڤيزيت، و لْأفيشات، و كاع لْأمور التّسويقية'
+                },
+                service3: {
+                    icon: 'fa-chart-bar',
+                    title: 'عروض تقديمية (PowerPoint)',
+                    description: 'إعداد عروض تقديمية (PowerPoint, Keynote) مزيانة و زوينة ف l-visual لْأي حاجة بغيتي.'
+                },
+                service4: {
+                    icon: 'fa-file-alt',
+                    title: 'وثائق إدارية',
+                    // التعديل المطلوب: استبدال لْإعلانات بـ الإنذارات
+                    description: 'ل M.G و الإنذارات و وثائق إدارية أخرى.'
+                },
+                
+                // --- Pricing Content --- 
+                pricing_title: 'لْأثمنة لْمفصّلة دْيالنا',
+                pricing_intro: 'شوف لْأثمنة دْيال كل خدمة بوحدها، و لْباكات لْمزيانين. كاع لْأثمنة بالدرهم المغربي (د.م.).',
+                pricing_button_custom: 'طلب تسعيرة دْيال l-mesure',
+                pricing_button_choose: 'نختار هاد الباكة',
+
+                // 1. Printing Section
+                printing_title: '1. النسخ و الطّباعة (لْوحدة)',
+                printing_details: [
+                    { name: "نسخة كحل و بيض (1-99)", price: "1.00 د.م.", detail: "ورقة A4، وجه واحد" },
+                    { name: "نسخة كحل و بيض (100+)", price: "0.60 د.م.", detail: "ورقة A4، وجه واحد (كمية كبيرة)" },
+                    { name: "نسخة ملونة (A4)", price: "1.50 د.م.", detail: "جودة عالية، وجه واحد" }
+                ],
+
+                // 2. Design Section
+                design_title: '2. التّصميم الجرافيكي',
+                design_details: [
+                    { name: "تصميم شعار ساهل", price: "30 د.م.", detail: "فيه 1 concept، و 1 révision، و ملفات المصدر." },
+                    { name: "تصميم فلاير A5 (وجه واحد)", price: "50 د.م.", detail: "فيه 1 révision." },
+                    { name: "تصميم كارط ڤيزيت", price: "40 د.م.", detail: "وجهين، فيه 1 révision." }
+                ],
+
+                // 3. Presentation Section (PRICES UPDATED)
+                presentation_title: '3. عروض تقديمية احترافية',
+                presentation_details: [
+                    { name: "نصاوب 5 Slides (أساسي)", price: "20 د.م.", detail: "تصميم لْقالب، و نْركّب لْمحتوى لي عْطيتيني." },
+                    { name: "نصاوب 10 Slides (عادي)", price: "30 د.م.", detail: "تصميم مزيان، نقلب على تصاور/أيقونات، مراجعة وحدة." },
+                    { name: "نْقاد كثر من 30 Slide (خبير)", price: "45 د.م.", detail: "تحسين شامل لْعرض موجود، إضافة لْحركات (animation)." }
+                ],
+
+                // 4. Delivery Section 
+                livraison_title: '4. لْأثمنة دْيال التّوصيل', 
+                livraison_details: [
+                    { name: "توصيل دغيا", price: "4 د.م.", detail: "بين نص ساعة (30 دقيقة)" },
+                    { name: "توصيل عادي", price: "3 د.م.", detail: "أقصى حاجة 24 ساعة" }
+                ],
+
+                // The old packages section content is removed.
+                package_title: 'لْباكات لْقدام', 
+                price_tier1: null,
+                price_tier2: null,
+                price_tier3: null,
+
+
+                // --- New Portfolio Content ---
+                work_title: 'لْخدمة دْيالنا و Portfolio',
+                work_text: 'شوف شي أمثلة دْيال لْخدمة دْيالنا ف l-design، و النّسخ لْمعقّد، و لعروض التقديمية لْاحترافية.',
+
+                // Delivery Section Title
+                delivery_title: 'خدمة التّوصيل', 
+                delivery_text: 'كنضمنو التّوصيل دْيال لْكوموند دْيالك بسرعة و أمان نيشان لْبيرو دْيالك و لا لْدار.',
+                delivery_icon: 'fa-motorcycle',
+                footer_text: '© 2024 Dmass4you. كاع لْحقوق محفوظة.',
+                // Text for the button to switch to the NEXT language
+                switch_to: 'Français' 
+            }
+        };
+
+        let currentLang = 'fr'; // Start with French
+
+        // Function to create the HTML template for a given language
+        function createTemplate(langData) {
+            document.documentElement.lang = langData.lang;
+            document.documentElement.dir = langData.dir;
+            document.title = langData.title;
+
+            // WhatsApp link setup
+            const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER.replace(/\+/g, '')}?text=${encodeURIComponent(langData.whatsapp_hello)}`;
+            const whatsappQuoteLink = `https://wa.me/${WHATSAPP_NUMBER.replace(/\+/g, '')}?text=${encodeURIComponent(langData.whatsapp_quote)}`;
+
+            // Helper function to render a detail list
+            const renderDetails = (details) => `
+                <ul class="space-y-3 text-left mb-8 p-4 bg-white rounded-xl shadow-inner border border-gray-200">
+                    ${details.map(item => `
+                        <li class="flex items-start text-gray-700 p-2 border-b border-gray-100 last:border-b-0">
+                            <i class="fas fa-arrow-circle-${langData.dir === 'rtl' ? 'left' : 'right'} text-blue-500 ${langData.dir === 'rtl' ? 'ml-3' : 'mr-3'} flex-shrink-0 mt-1"></i>
+                            <div>
+                                <span class="font-semibold text-gray-800">${item.name}</span>: 
+                                <span class="text-blue-600 font-bold">${item.price}</span> 
+                                <span class="text-sm text-gray-500">(${item.detail})</span>
+                            </div>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+
+
+            return `
+                <!-- Header Section -->
+                <header class="header-bg text-white shadow-xl mb-12" role="banner">
+                    <div class="absolute inset-0 bg-gray-900 bg-opacity-70 backdrop-blur-sm"></div>
+                    <div class="container mx-auto px-4 py-6 relative z-10 flex flex-col items-center">
+                        
+                        <!-- Logo & Title Row (FORCED ALIGN RIGHT) -->
+                        <div class="flex flex-col md:flex-row items-center w-full mb-4">
+                            <!-- Logo (Replaced by stylized 'D' - now with gradient/glow) -->
+                            <div class="p-2 bg-white rounded-full mb-4 md:mb-0 ${langData.dir === 'rtl' ? 'ml-auto md:mr-4' : 'mr-auto md:ml-4'} flex items-center justify-center border-3 border-blue-500 shadow-xl w-14 h-14">
+                                <span class="font-black text-4xl leading-none logo-text">D</span>
+                            </div>
+
+                            <!-- Title and Tagline -->
+                            <div class="text-center md:text-left ${langData.dir === 'rtl' ? 'md:text-right' : 'md:text-left'} p-2 flex-grow">
+                                <h1 class="text-3xl md:text-4xl font-extrabold mb-1 text-white">${langData.title.split(' - ')[0]}</h1>
+                                <p class="text-lg md:text-xl font-light text-gray-300">${langData.tagline}</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Navigation Buttons (New) -->
+                        <nav class="w-full bg-blue-600 bg-opacity-80 rounded-xl p-3 shadow-lg">
+                            <div class="flex justify-center space-x-4 md:space-x-8 ${langData.dir === 'rtl' ? 'flex-row-reverse' : 'flex-row'} text-sm sm:text-base">
+                                <a href="#services" class="text-white hover:text-yellow-300 font-semibold transition duration-300 p-2 rounded-lg hover:bg-blue-700">${langData.nav_services}</a>
+                                <a href="#pricing" class="text-white hover:text-yellow-300 font-semibold transition duration-300 p-2 rounded-lg hover:bg-blue-700">${langData.nav_pricing}</a>
+                                <a href="#portfolio" class="text-white hover:text-yellow-300 font-semibold transition duration-300 p-2 rounded-lg hover:bg-blue-700">${langData.nav_work}</a>
+                                <a href="${whatsappLink}" target="_blank" class="text-white hover:text-yellow-300 font-semibold transition duration-300 p-2 rounded-lg hover:bg-blue-700">${langData.nav_contact}</a>
+                            </div>
+                        </nav>
+                        
+                    </div>
+                </header>
+
+                <!-- WhatsApp Contact Button (Fixed position) - Kept as backup and prominent CTA -->
+                <a href="${whatsappLink}" target="_blank" class="whatsapp-button fixed bottom-6 ${langData.dir === 'rtl' ? 'left-6' : 'right-6'} z-40 flex items-center bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full shadow-xl">
+                    <i class="fab fa-whatsapp text-2xl ${langData.dir === 'rtl' ? 'ml-2' : 'mr-2'}"></i>
+                    <span>${langData.contact_button}</span>
+                </a>
+
+                <!-- Services Section -->
+                <section id="services" class="container mx-auto px-4 py-12">
+                    <h2 class="text-4xl font-bold text-center mb-10 text-gray-900 border-b-4 border-blue-500 pb-2">${langData.services_title}</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        ${[langData.service1, langData.service2, langData.service3, langData.service4].map(service => `
+                            <div class="service-card bg-white p-6 rounded-2xl shadow-lg border-2 border-transparent flex flex-col items-center text-center">
+                                <div class="w-16 h-16 bg-blue-500 text-white rounded-full flex items-center justify-center mb-4 shadow-md">
+                                    <i class="fas ${service.icon} text-3xl"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold mb-3 text-gray-900">${service.title}</h3>
+                                <p class="text-gray-600">${service.description}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+                
+                <!-- Pricing Section (Detailed Individual Services + Packages) -->
+                <section id="pricing" class="container mx-auto px-4 py-12">
+                    <h2 class="text-4xl font-bold text-center mb-10 text-gray-900 border-b-4 border-blue-500 pb-2">${langData.pricing_title}</h2>
+                    
+                    <div class="bg-blue-50 p-8 rounded-2xl shadow-xl">
+                        <p class="text-lg text-gray-700 mb-10 text-center max-w-4xl mx-auto">${langData.pricing_intro}</p>
+                        
+                        <!-- 1. Printing & Photocopying (Individual Pricing) -->
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4 border-b-2 border-blue-300 pb-2">${langData.printing_title}</h3>
+                        ${renderDetails(langData.printing_details)}
+                        
+                        <!-- 2. Graphic Design (Individual Pricing) -->
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4 border-b-2 border-blue-300 pb-2 mt-8">${langData.design_title}</h3>
+                        ${renderDetails(langData.design_details)}
+                        
+                        <!-- 3. Presentation Pricing (NEW SECTION - UPDATED PRICES) -->
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4 border-b-2 border-blue-300 pb-2 mt-8">${langData.presentation_title}</h3>
+                        ${renderDetails(langData.presentation_details)}
+                        
+                        <!-- 4. Delivery Pricing -->
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4 border-b-2 border-blue-300 pb-2 mt-8">${langData.livraison_title}</h3>
+                        ${renderDetails(langData.livraison_details)}
+
+                        <!-- General Quote CTA -->
+                        <div class="text-center mt-12 pt-6 border-t border-gray-200">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-4">${langData.pricing_button_custom}</h3>
+                            <a href="${whatsappQuoteLink}" target="_blank" class="whatsapp-button flex items-center justify-center bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 max-w-sm mx-auto">
+                                <i class="fab fa-whatsapp text-xl ${langData.dir === 'rtl' ? 'ml-3' : 'mr-3'}"></i>
+                                <span>${langData.contact_button}</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- Portfolio (Notre Travaux) Section -->
+                <section id="portfolio" class="container mx-auto px-4 py-12">
+                    <h2 class="text-4xl font-bold text-center mb-10 text-gray-900 border-b-4 border-blue-500 pb-2">${langData.work_title}</h2>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-l-4 border-blue-400">
+                        <p class="text-lg text-gray-700 text-center mb-6">${langData.work_text}</p>
+                        
+                        <!-- Placeholder for example images/cards -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                            <div class="bg-gray-50 p-4 rounded-xl text-center shadow-inner border border-gray-200">
+                                <i class="fas fa-file-pdf text-5xl text-red-500 mb-3"></i>
+                                <p class="font-semibold text-gray-800">Rapports & Documents Administratifs</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-xl text-center shadow-inner border border-gray-200">
+                                <i class="fas fa-layer-group text-5xl text-green-500 mb-3"></i>
+                                <p class="font-semibold text-gray-800">Identité Visuelle & Logos</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-xl text-center shadow-inner border border-gray-200">
+                                <i class="fas fa-desktop text-5xl text-blue-500 mb-3"></i>
+                                <p class="font-semibold text-gray-800">Maquettes de Présentations</p>
+                            </div>
+                        </div>
+                        <!-- NOTE: The link text has been simplified to handle the language switch easily -->
+                        <p class="text-center text-sm text-gray-500 mt-6">${langData.contact_button} ${langData.dir === 'rtl' ? 'لطلب' : 'pour demander'} le portfolio complet.</p>
+                    </div>
+                </section>
+
+                <!-- Livraison (Delivery) Section (The content for this section is still used to describe the service) -->
+                <section id="livraison" class="bg-gray-100 py-16 mt-12">
+                    <div class="container mx-auto px-4">
+                        <div class="flex flex-col md:flex-row items-center justify-center bg-white p-8 rounded-2xl shadow-xl border-t-4 border-blue-500">
+                            
+                            <div class="w-20 h-20 bg-blue-500 text-white rounded-full flex items-center justify-center flex-shrink-0 mb-4 md:mb-0 ${langData.dir === 'rtl' ? 'md:mr-8' : 'md:mr-8'}">
+                                <i class="fas ${langData.delivery_icon} text-4xl"></i>
+                            </div>
+
+                            <div class="flex-grow text-center ${langData.dir === 'rtl' ? 'md:text-right' : 'md:text-left'}">
+                                <h3 class="text-3xl font-bold mb-3 text-gray-900">${langData.delivery_title}</h3>
+                                <p class="text-gray-600 text-lg">${langData.delivery_text}</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer class="bg-gray-800 text-white py-6 mt-12">
+                    <div class="container mx-auto px-4 text-center">
+                        <p class="text-sm">${langData.footer_text}</p>
+                    </div>
+                </footer>
+            `;
+        }
+
+        // --- Rendering and Language Switch Logic ---
+        const appContainer = document.getElementById('app-container');
+        const langToggle = document.getElementById('lang-toggle');
+        const langText = document.getElementById('lang-text');
+
+        // Function to handle language toggling
+        function toggleLanguage() {
+            if (currentLang === 'fr') {
+                currentLang = 'ma';
+            } else {
+                currentLang = 'fr';
+            }
+            renderContent();
+        }
+
+        function renderContent() {
+            const langData = content[currentLang];
+            appContainer.innerHTML = createTemplate(langData);
+            
+            // Determine the text for the button based on the *next* language in the cycle
+            let nextLangText = '';
+            if (currentLang === 'fr') nextLangText = content.ma.switch_to; // Next is Darija
+            else nextLangText = content.fr.switch_to; // Next is French
+
+            langText.textContent = nextLangText;
+
+            // Apply RTL class to body if necessary (only Darija uses RTL now)
+            document.body.classList.toggle('rtl-layout', currentLang === 'ma');
+        }
+
+        // Initialize listeners
+        langToggle.addEventListener('click', toggleLanguage);
+
+        // Initial render
+        renderContent();
+    </script>
+</body>
+</html>
